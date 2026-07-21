@@ -1,0 +1,71 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.14, pytest-8.4.1, pluggy-1.6.0 -- /usr/local/bin/python3.13
+cachedir: .pytest_cache
+rootdir: /tests
+plugins: json-ctrf-0.3.5
+collecting ... collected 3 items
+
+../tests/test_outputs.py::test_total_requests FAILED                     [ 33%]
+../tests/test_outputs.py::test_unique_ips FAILED                         [ 66%]
+../tests/test_outputs.py::test_top_path FAILED                           [100%]
+
+=================================== FAILURES ===================================
+_____________________________ test_total_requests ______________________________
+
+    def test_total_requests():
+        """Verifies criterion 1: total_requests counts every non-empty log entry."""
+>       report = read_report()
+                 ^^^^^^^^^^^^^
+
+/tests/test_outputs.py:16: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def read_report():
+>       assert REPORT_PATH.is_file(), "Expected /app/report.json to exist"
+E       AssertionError: Expected /app/report.json to exist
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/app/report.json').is_file
+
+/tests/test_outputs.py:8: AssertionError
+_______________________________ test_unique_ips ________________________________
+
+    def test_unique_ips():
+        """Verifies criterion 2: unique_ips counts distinct client IP addresses."""
+>       report = read_report()
+                 ^^^^^^^^^^^^^
+
+/tests/test_outputs.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def read_report():
+>       assert REPORT_PATH.is_file(), "Expected /app/report.json to exist"
+E       AssertionError: Expected /app/report.json to exist
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/app/report.json').is_file
+
+/tests/test_outputs.py:8: AssertionError
+________________________________ test_top_path _________________________________
+
+    def test_top_path():
+        """Verifies criterion 3: top_path is the most frequent HTTP request path."""
+>       report = read_report()
+                 ^^^^^^^^^^^^^
+
+/tests/test_outputs.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def read_report():
+>       assert REPORT_PATH.is_file(), "Expected /app/report.json to exist"
+E       AssertionError: Expected /app/report.json to exist
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/app/report.json').is_file
+
+/tests/test_outputs.py:8: AssertionError
+=========================== short test summary info ============================
+FAILED ../tests/test_outputs.py::test_total_requests - AssertionError: Expect...
+FAILED ../tests/test_outputs.py::test_unique_ips - AssertionError: Expected /...
+FAILED ../tests/test_outputs.py::test_top_path - AssertionError: Expected /ap...
+============================== 3 failed in 0.05s ===============================
